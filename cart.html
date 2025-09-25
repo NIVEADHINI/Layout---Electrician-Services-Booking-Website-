@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home Header</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Lato', sans-serif;
+      background-color: #fff;
+    }
+
+    .home-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background-color: #f9f9f9;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .logo img {
+      height: 90px;
+      width: auto;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .call-text {
+      background-color: #F65616;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+
+    .book-btn {
+      background-color: #fff;
+      color: #F65616;
+      border: 2px solid #F65616;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .book-btn:hover {
+      background-color: #F65616;
+      color: #fff;
+    }
+
+    @media (max-width: 768px) {
+      .home-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+
+      .header-right {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .navbar {
+      background-color: #E25C26;
+      padding: 15px 30px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-list li {
+      position: relative;
+    }
+
+    .nav-list a,
+    .dropdown-toggle {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 12px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .search-box {
+      padding: 8px 15px;
+      border-radius: 25px;
+      border: none;
+      font-size: 16px;
+      width: 250px;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #F65616;
+      color: white;
+      width: 100vw;
+      padding: 30px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+.dropdown-content.show {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 40px;
+  min-height: 150px; /* Ensures enough space for all sections */
+}
+   .dropdown-section {
+  flex: 1;
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+    .dropdown-section h3 {
+      margin-bottom: 2px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .dropdown-section p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+
+    .cart {
+      position: relative;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -12px;
+      background-color: white;
+      color: #F65616;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      .nav-list {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .dropdown-content {
+        position: static;
+        flex-direction: column;
+        width: 100%;
+      }
+    }
+    .footer {
+  background-color: #E25C26;
+  color: white;
+  padding: 40px 30px;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 60px;
+  justify-content: space-between;
+}
+
+.footer-brand {
+  flex: 1 1 300px;
+}
+
+.footer-logo {
+  height: 90px;
+  margin-bottom: 20px;
+}
+
+.footer-brand p {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icon {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.footer-columns {
+  display: flex;
+  flex: 2 1 600px;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.footer-column h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-column li {
+  font-size: 17px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.footer-column li:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .footer-top {
+    flex-direction: column;
+  }
+
+  .footer-columns {
+    flex-direction: column;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <header class="home-header">
+    <div class="logo">
+      <img src="logo.png" alt="Logo">
+    </div>
+    <div class="header-right">
+      <div class="call-text">Call (+91)12345676890</div>
+      <button class="book-btn" onclick="window.location.href='nextpage.html'">Book Now</button>
+    </div>
+  </header>
+
+  <nav class="navbar">
+    <ul class="nav-list">
+      <li><input type="text" class="search-box" placeholder="🔎Search services..."></li>
+      <li><a href="home.html">Home</a></li>
+      <li class="dropdown">
+        <button class="dropdown-toggle" onclick="toggleDropdown()">Services ▼</button>
+        <div class="dropdown-content" id="servicesDropdown">
+          <div class="dropdown-section">
+            <h3 onclick="location.href='comm.html'">Commercial Services</h3>
+            <p>Commercial Light Installation</p>
+            <p>Commercial Electrician</p>
+            <p>Electrical Contracting</p>
+            <p>Electricians for Testing & Tagging</p>
+            <p>Electrical Maintenance</p>
+            <p>Electrical Safety Inspection</p>
+            <p>Emergency & Outdoor Security Lighting</p>
+          </div>
+          <div class="dropdown-section">
+            <h3 onclick="location.href='res.html'">Residential Services</h3>
+            <p>Air Conditioner Installation</p>
+            <p>Appliance Installation</p>
+            <p>CCTV & Alarm Installation</p>
+            <p>Digital Antenna & TV Installation</p>
+            <p>Electrical Safety Inspection</p>
+            <p>Electrical Wiring</p>
+            <p>Smart Home Installation</p>
+            <p>Smart Home Alarms and PowerPoints</p>
+            <p>Smoke Alarm Installation</p>
+            <p>Switchboard Health Check</p>
+          </div>
+          <div class="dropdown-section">
+            <h3>Why Choose Us?</h3>
+            <p>Trusted since 2015, we provide high-quality workmanship, competitive pricing, and outstanding customer service.</p>
+          </div>
+        </div>
+      </li>
+      <li><a href="emg.html">Emergency Electrician</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="cont.html">Contact</a></li>
+      <li><a href="are.html">Areas We Service</a></li>
+      <li><a href="acc.html">Account</a></li>
+      <li class="cart">
+        <a href="cart.html">Cart <span class="cart-count">1</span></a>
+      </li>
+    </ul>
+  </nav>
+
+  <script>
+    function toggleDropdown() {
+      const dropdown = document.getElementById("servicesDropdown");
+      dropdown.classList.toggle("show");
+    }
+  </script>
+
+</body>
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img src="flogo.png" alt="Logo" class="footer-logo">
+      <p>Voltaic Electrical provides expert residential, commercial, and emergency electrical services across Perth.</p>
+      <div class="social-icons">
+        <img src="in.png" alt="Instagram" class="social-icon">
+        <img src="go.png" alt="Google" class="social-icon">
+      </div>
+    </div>
+
+    <div class="footer-columns">
+      <div class="footer-column">
+        <h3>Service</h3>
+        <ul>
+          <li>Lighting</li>
+          <li>Private Power Poles</li>
+          <li>Smoke Alarms</li>
+          <li>EV Chargers</li>
+          <li>Air Conditioning</li>
+          <li>Thermographic Imaging</li>
+          <li>View All</li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Company</h3>
+        <ul>
+          <li>About</li>
+          <li>Service Area</li>
+          <li>Contact</li>
+          <li>Reviews</li>
+          <li>Resources</li>
+          <li>Sitemap</li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Get In Touch</h3>
+        <ul>
+          <li>📍 Location: Chennai</li>
+          <li>📞 (+91)1234567890</li>
+          <li>✉️ Support@electricdreams.com</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+</html>

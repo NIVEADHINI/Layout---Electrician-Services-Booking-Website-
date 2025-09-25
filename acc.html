@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home Header</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Lato', sans-serif;
+      background-color: #fff;
+    }
+
+    .home-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background-color: #f9f9f9;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .logo img {
+      height: 90px;
+      width: auto;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .call-text {
+      background-color: #F65616;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+
+    .book-btn {
+      background-color: #fff;
+      color: #F65616;
+      border: 2px solid #F65616;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .book-btn:hover {
+      background-color: #F65616;
+      color: #fff;
+    }
+
+    @media (max-width: 768px) {
+      .home-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+
+      .header-right {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .navbar {
+      background-color: #E25C26;
+      padding: 15px 30px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-list li {
+      position: relative;
+    }
+
+    .nav-list a,
+    .dropdown-toggle {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 12px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .search-box {
+      padding: 8px 15px;
+      border-radius: 25px;
+      border: none;
+      font-size: 16px;
+      width: 250px;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #F65616;
+      color: white;
+      width: 100vw;
+      padding: 30px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+.dropdown-content.show {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 40px;
+  min-height: 150px; /* Ensures enough space for all sections */
+}
+   .dropdown-section {
+  flex: 1;
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+    .dropdown-section h3 {
+      margin-bottom: 2px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .dropdown-section p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+
+    .cart {
+      position: relative;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -12px;
+      background-color: white;
+      color: #F65616;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      .nav-list {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .dropdown-content {
+        position: static;
+        flex-direction: column;
+        width: 100%;
+      }
+    }
+    .footer {
+  background-color: #E25C26;
+  color: white;
+  padding: 40px 30px;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 60px;
+  justify-content: space-between;
+}
+
+.footer-brand {
+  flex: 1 1 300px;
+}
+
+.footer-logo {
+  height: 90px;
+  margin-bottom: 20px;
+}
+
+.footer-brand p {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icon {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.footer-columns {
+  display: flex;
+  flex: 2 1 600px;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.footer-column h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-column li {
+  font-size: 17px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.footer-column li:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .footer-top {
+    flex-direction: column;
+  }
+
+  .footer-columns {
+    flex-direction: column;
+  }
+}
+.account-section {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.account-section h2 {
+  font-size: 26px;
+  margin-bottom: 30px;
+}
+
+/* Login Container */
+.login-container {
+  background-color: #fff;
+  color: #000;
+  border: 1px solid #000;
+  padding: 20px;
+  margin-bottom: 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.login-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.profile-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+.login-text {
+  text-align: left;
+}
+
+.login-input-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.login-input-group input {
+  padding: 8px;
+  border: 1px solid #000;
+  border-radius: 5px;
+}
+
+.login-input-group button {
+  background-color: #E25C26;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Popup */
+.popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.popup-content {
+  background-color: #fff;
+  color: #000;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+}
+
+.code-boxes {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.code-boxes span {
+  font-size: 24px;
+  border-bottom: 2px solid #000;
+  padding: 5px 10px;
+}
+
+.resend {
+  color: red;
+  font-size: 14px;
+}
+
+.resend span {
+  font-weight: bold;
+}
+
+.popup-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.popup-actions button {
+  background-color: #E25C26;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Sign In Container */
+.signin-container {
+  background-color: #fff;
+  color: #000;
+  border: 1px solid #000;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+.signin-container h3 {
+  margin-bottom: 20px;
+}
+
+.signin-line {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.signin-left,
+.signin-right {
+  flex: 1;
+  min-width: 250px;
+}
+
+.signin-left input,
+.signin-right input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #000;
+  border-radius: 5px;
+}
+
+.signin-left button,
+.signin-right button {
+  background-color: #E25C26;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Media Query */
+@media (max-width: 768px) {
+  .login-left {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .login-text {
+    text-align: center;
+  }
+
+  .signin-line {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .popup-content {
+    width: 90%;
+  }
+}
+/* Cart Popup Container */
+.cart-popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  max-width: 400px;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  z-index: 999;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+/* Cart Card */
+.cart-card {
+  background-color: #fff;
+  color: #000;
+  padding: 20px;
+  width: 100%;
+  height: auto;
+  box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+  position: relative;
+  border-radius: 8px;
+  overflow-y: auto;
+}
+
+/* Close Button */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #eee;
+  border-radius: 50%;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* Quantity Control */
+.quantity-control {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.quantity-control button {
+  padding: 5px 10px;
+  font-weight: bold;
+  border: 1px solid #000;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* Fee Alert */
+.fee-alert {
+  background-color: #fdd;
+  color: darkred;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+/* Book Now Button */
+.book-now {
+  background-color: #E25C26;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* Offer Box */
+.offer-box {
+  background-color: #fff;
+  border: 1px solid #000;
+  padding: 15px;
+  border-radius: 5px;
+  margin-top: 15px;
+}
+
+.offer-box .view-offer {
+  background-color: #E25C26;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+/* UC Promise */
+.uc-promise {
+  background-color: #fff;
+  border: 1px solid #000;
+  padding: 15px;
+  border-radius: 5px;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.uc-promise ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+}
+
+.uc-promise li {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .cart-card {
+    max-width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+
+  .close-btn {
+    top: 15px;
+    right: 15px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <header class="home-header">
+    <div class="logo">
+      <img src="logo.png" alt="Logo">
+    </div>
+    <div class="header-right">
+      <div class="call-text">Call (+91)12345676890</div>
+      <button class="book-btn" onclick="window.location.href='#'">Book Now</button>
+    </div>
+  </header>
+
+  <nav class="navbar">
+    <ul class="nav-list">
+      <li><input type="text" class="search-box" placeholder="🔎Search services..."></li>
+      <li><a href="home.html">Home</a></li>
+      <li class="dropdown">
+        <button class="dropdown-toggle" onclick="toggleDropdown()">Services ▼</button>
+        <div class="dropdown-content" id="servicesDropdown">
+          <div class="dropdown-section">
+            <h3 onclick="location.href='comm.html'">Commercial Services</h3>
+            <p>Commercial Light Installation</p>
+            <p>Commercial Electrician</p>
+            <p>Electrical Contracting</p>
+            <p>Electricians for Testing & Tagging</p>
+            <p>Electrical Maintenance</p>
+            <p>Electrical Safety Inspection</p>
+            <p>Emergency & Outdoor Security Lighting</p>
+          </div>
+          <div class="dropdown-section">
+            <h3 onclick="location.href='res.html'">Residential Services</h3>
+            <p>Air Conditioner Installation</p>
+            <p>Appliance Installation</p>
+            <p>CCTV & Alarm Installation</p>
+            <p>Digital Antenna & TV Installation</p>
+            <p>Electrical Safety Inspection</p>
+            <p>Electrical Wiring</p>
+            <p>Smart Home Installation</p>
+            <p>Smart Home Alarms and PowerPoints</p>
+            <p>Smoke Alarm Installation</p>
+            <p>Switchboard Health Check</p>
+          </div>
+          <div class="dropdown-section">
+            <h3>Why Choose Us?</h3>
+            <p>Trusted since 2015, we provide high-quality workmanship, competitive pricing, and outstanding customer service.</p>
+          </div>
+        </div>
+      </li>
+      <li><a href="emg.html">Emergency Electrician</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="cont.html">Contact</a></li>
+      <li><a href="are.html">Areas We Service</a></li>
+      <li><a href="acc.html">Account</a></li>
+      <li class="cart" onclick="showCartPopup()">
+    <a href="#">Cart <span class="cart-count">1</span></a>
+  </li>
+    </ul>
+  </nav>
+  <div id="cartPopup" class="cart-popup">
+  <div class="cart-card">
+    <!-- Close Button -->
+    <div class="close-btn" onclick="closeCartPopup()">&#x2716;</div>
+
+    <!-- Left Section -->
+    <div class="cart-left">
+      <h3>Cart</h3>
+      <p>Bulb/Tube Light Holder Installations</p>
+      <div class="quantity-control">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+      </div>
+      <p>Amount: ₹109</p>
+      <div class="fee-alert">
+        Add ₹92 more to save on visitation fees
+      </div>
+      <button class="book-now">Book Now</button>
+      <hr>
+
+      <!-- Offer Container -->
+      <div class="offer-box">
+        <p><strong>%</strong> Get Visitation Fees Offer<br>On order above ₹200</p>
+        <button class="view-offer">View More Offer</button>
+      </div>
+      <hr>
+
+
+      <!-- UC Promise Container -->
+      <div class="uc-promise">
+        <h4>UC Promise</h4>
+        <ul>
+          <li>✔ Verified professionals</li>
+          <li>✔ Hassle free booking</li>
+          <li>✔ Transparent pricing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<section class="account-section">
+  <h2>Account Log in or Sign in</h2>
+
+  <!-- Login Container -->
+  <div class="login-container">
+    <div class="login-left">
+      <img src="cus2.webp" alt="Profile" class="profile-img">
+      <div class="login-text">
+        <p>Log in to book your services</p>
+        <label>Enter Phone Number</label>
+        <div class="login-input-group">
+          <input type="text" placeholder="Phone Number">
+          <button onclick="showPopup()">Log In</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Verification Popup -->
+  <div id="popup" class="popup">
+    <div class="popup-content">
+      <p>Enter verification code that was sent to<br>your mobile number</p>
+      <div class="code-boxes">
+        <span>0</span><span>1</span><span>3</span><span>4</span>
+      </div>
+      <p class="resend">Not Received? <span>Resend</span> | <span>Try in 60 sec</span></p>
+      <div class="popup-actions">
+        <button onclick="closePopup()">Back</button>
+        <button onclick="successPopup()">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Popup -->
+  <div id="success" class="popup">
+    <div class="popup-content">
+      <p>Your verification code is done successfully.</p>
+      <button onclick="closeSuccess()">Close</button>
+    </div>
+  </div>
+
+  <!-- Sign In Container -->
+  <div class="signin-container">
+    <h3>Sign In with Email or Mobile Number</h3>
+    <div class="signin-line">
+      <div class="signin-left">
+        <label>Phone Name</label>
+        <input type="text" placeholder="Phone Name">
+        <button onclick="showPopup()">Verify</button>
+      </div>
+      <div class="signin-right">
+        <label>Email Address</label>
+        <input type="email" placeholder="Email Address">
+        <label>Password</label>
+        <input type="password" placeholder="Password">
+        <button onclick="showPopup()">Sign In</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function showCartPopup() {
+    document.getElementById('cartPopup').style.display = 'flex';
+  }
+
+  function closeCartPopup() {
+    document.getElementById('cartPopup').style.display = 'none';
+  }
+</script>
+
+<script>
+  function showPopup() {
+    document.getElementById('popup').style.display = 'flex';
+  }
+
+  function closePopup() {
+    document.getElementById('popup').style.display = 'none';
+  }
+
+  function successPopup() {
+    document.getElementById('popup').style.display = 'none';
+    document.getElementById('success').style.display = 'flex';
+  }
+
+  function closeSuccess() {
+    document.getElementById('success').style.display = 'none';
+  }
+</script>
+
+  <script>
+    function toggleDropdown() {
+      const dropdown = document.getElementById("servicesDropdown");
+      dropdown.classList.toggle("show");
+    }
+  </script>
+
+</body>
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img src="flogo.png" alt="Logo" class="footer-logo">
+      <p>Voltaic Electrical provides expert residential, commercial, and emergency electrical services across Perth.</p>
+      <div class="social-icons">
+        <img src="in.png" alt="Instagram" class="social-icon">
+        <img src="go.png" alt="Google" class="social-icon">
+      </div>
+    </div>
+
+    <div class="footer-columns">
+      <div class="footer-column">
+        <h3>Service</h3>
+        <ul>
+          <li>Lighting</li>
+          <li>Private Power Poles</li>
+          <li>Smoke Alarms</li>
+          <li>EV Chargers</li>
+          <li>Air Conditioning</li>
+          <li>Thermographic Imaging</li>
+          <li>View All</li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Company</h3>
+        <ul>
+          <li>About</li>
+          <li>Service Area</li>
+          <li>Contact</li>
+          <li>Reviews</li>
+          <li>Resources</li>
+          <li>Sitemap</li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Get In Touch</h3>
+        <ul>
+          <li>📍 Location: Chennai</li>
+          <li>📞 (+91)1234567890</li>
+          <li>✉️ Support@electricdreams.com</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+</html>
